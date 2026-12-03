@@ -1,0 +1,21 @@
+kiosko-plugin-transit
+Copyright (c) 2026 Loksly. MIT licence (see LICENSE).
+
+Data
+----
+The departures, stops and notices this plugin shows come from Transitous
+(https://transitous.org), a community-run journey planner, through its public
+API (https://api.transitous.org/api/), under its usage policy
+(https://transitous.org/api/): open-source and non-commercial use, a User-Agent
+naming the client and a contact, light use, and credit to its sources.
+
+Transitous builds them from the open data of public transport operators, each
+under its publisher's licence (the list: https://transitous.org/sources/), and
+from OpenStreetMap (© OpenStreetMap contributors, ODbL,
+https://www.openstreetmap.org/copyright).
+
+The files in src/fixtures are answers of the Transitous API recorded on
+2 December 2026 (scripts/capture-transitous.ts), kept as test data: departures
+of Renfe Cercanías (Madrid), operators at Amsterdam Centraal (NS, GVB), the
+Taipei metro and operators at Berlin Alexanderplatz (BVG, S-Bahn Berlin, DB),
+and stops around Alexanderplatz. They remain their publishers' data.
