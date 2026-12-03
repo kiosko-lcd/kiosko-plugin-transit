@@ -1,0 +1,853 @@
+{
+  "manifest": 1,
+  "id": "transit",
+  "package": "kiosko-plugin-transit",
+  "name": {
+    "en": "Public transport",
+    "es": "Transporte público",
+    "de": "Öffentlicher Verkehr",
+    "zh-Hans": "公共交通",
+    "zh-Hant": "大眾運輸"
+  },
+  "version": "0.1.0",
+  "description": {
+    "en": "Your stop's next departures on the panel: buses, trams, metro and trains, in real time where the operator publishes it and from the timetable otherwise, said plainly; and when to leave to catch the next one, given how long you walk to the stop. Worldwide through Transitous, with no key.",
+    "es": "Las próximas salidas de tu parada en el panel: autobuses, tranvías, metro y trenes, en tiempo real donde el operador lo publica y del horario si no, diciendo cuál es cuál; y cuándo salir para coger el siguiente, según lo que tardas a la parada. En todo el mundo con Transitous, sin clave.",
+    "de": "Die nächsten Abfahrten deiner Haltestelle auf dem Panel: Busse, Straßenbahnen, U-Bahn und Züge, in Echtzeit, wo der Betreiber sie veröffentlicht, sonst nach Fahrplan, und es sagt, was was ist; und wann du losmusst, um den nächsten zu erreichen, nach deinem Weg zur Haltestelle. Weltweit über Transitous, ohne Schlüssel.",
+    "zh-Hans": "在面板上显示你所选车站的下一班次：公交、有轨电车、地铁和火车；运营方公布实时数据时为实时，否则为时刻表，并清楚标明；还会根据你步行到车站的时间，提醒你何时出发才能赶上下一班。通过 Transitous 覆盖全球，无需密钥。",
+    "zh-Hant": "在面板上顯示你所選車站的下一班次：公車、路面電車、捷運和火車；營運方公布即時資料時為即時，否則為時刻表，並清楚標明；還會根據你步行到車站的時間，提醒你何時出發才能趕上下一班。透過 Transitous 涵蓋全球，無需金鑰。"
+  },
+  "author": "Loksly",
+  "license": "MIT",
+  "homepage": "https://github.com/kiosko-lcd/kiosko-plugin-transit#readme",
+  "repository": "https://github.com/kiosko-lcd/kiosko-plugin-transit",
+  "icon": "bus",
+  "sdk": "^0.2.0",
+  "platforms": [
+    "linux",
+    "darwin",
+    "win32"
+  ],
+  "languages": [
+    "en",
+    "es",
+    "de",
+    "zh-Hant",
+    "zh-Hans"
+  ],
+  "categories": [
+    "info"
+  ],
+  "tags": [
+    "transit",
+    "public transport",
+    "departures",
+    "bus",
+    "train",
+    "metro",
+    "tram",
+    "commute"
+  ],
+  "permissions": {
+    "network": [
+      "api.transitous.org"
+    ]
+  },
+  "riskyOptions": [
+    {
+      "path": "transit/departures: stops",
+      "risk": [
+        "network"
+      ],
+      "secret": false
+    }
+  ],
+  "requires": [],
+  "optional": [],
+  "widgets": [
+    {
+      "type": "transit/departures",
+      "name": {
+        "en": "Departures",
+        "es": "Salidas",
+        "de": "Abfahrten",
+        "zh-Hans": "发车",
+        "zh-Hant": "發車"
+      },
+      "description": {
+        "en": "Your stop's next departures, as a station's board: the line, where it goes, the platform and when it leaves, with the delay when the operator publishes live times; cancellations and the operator's notices too.",
+        "es": "Las próximas salidas de tu parada, como el panel de una estación: la línea, adónde va, el andén y cuándo sale, con el retraso cuando el operador publica tiempo real; también las cancelaciones y los avisos del operador.",
+        "de": "Die nächsten Abfahrten deiner Haltestelle wie auf einer Bahnhofstafel: Linie, Ziel, Gleis und Abfahrt, mit Verspätung, wenn der Betreiber Echtzeit veröffentlicht; auch Ausfälle und Hinweise des Betreibers.",
+        "zh-Hans": "像车站的发车牌一样显示你所选车站的下一班次：线路、目的地、站台和发车时间；运营方提供实时数据时显示延误，也显示取消和运营方公告。",
+        "zh-Hant": "像車站的發車看板一樣顯示你所選車站的下一班次：路線、目的地、月台和發車時間；營運方提供即時資料時顯示誤點，也顯示取消和營運方公告。"
+      },
+      "icon": "bus",
+      "category": "info",
+      "tags": [
+        "transit",
+        "public transport",
+        "departures",
+        "bus",
+        "train",
+        "metro",
+        "tram"
+      ],
+      "size": {
+        "min": {
+          "w": 240,
+          "h": 90
+        },
+        "preferred": {
+          "w": 600,
+          "h": 300
+        }
+      },
+      "chrome": "card",
+      "sources": [
+        "transit/departures"
+      ],
+      "options": {
+        "default": {
+          "rows": 0,
+          "layout": "auto",
+          "stops": [],
+          "lines": [],
+          "destinations": [],
+          "walkMs": 0,
+          "countdownMs": 1800000,
+          "showPlatform": true,
+          "showNotices": true
+        },
+        "x-ui": {},
+        "type": "object",
+        "properties": {
+          "rows": {
+            "title": "Rows",
+            "description": "0 = as many as fit. A number shows that many, in rows of a readable size (fewer when the tile is too small for them); the rest are counted in \"+N more\".",
+            "default": 0,
+            "x-ui": {
+              "label": {
+                "en": "Rows",
+                "es": "Filas",
+                "de": "Zeilen",
+                "zh-Hant": "列數",
+                "zh-Hans": "行数"
+              },
+              "help": {
+                "en": "0 = as many as fit. A number shows that many, in rows of a readable size (fewer when the tile is too small for them); the rest are counted in \"+N more\".",
+                "es": "0 = las que quepan. Con un número se ven esas, en filas de un tamaño legible (menos si la tesela no da para ellas); el resto se cuenta en «+N más».",
+                "de": "0 = so viele, wie passen. Eine Zahl zeigt so viele, in Zeilen lesbarer Größe (weniger, wenn die Kachel dafür zu klein ist); der Rest wird als „+N weitere“ gezählt.",
+                "zh-Hant": "0 = 盡量放滿。填數字則顯示該數量，並以易讀的大小排列（方格太小時會減少）；其餘的計入「還有 N 個」。",
+                "zh-Hans": "0 = 尽量放满。填数字则显示该数量，并以易读的大小排列（格子太小时会减少）；其余的计入“还有 N 个”。"
+              }
+            },
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 30
+          },
+          "layout": {
+            "title": "Row layout",
+            "description": "Automatic: the widget picks by the tile's shape.",
+            "default": "auto",
+            "x-ui": {
+              "label": {
+                "en": "Row layout",
+                "es": "Formato de fila",
+                "de": "Zeilenlayout",
+                "zh-Hant": "列版面",
+                "zh-Hans": "行布局"
+              },
+              "help": {
+                "en": "Automatic: the widget picks by the tile's shape.",
+                "es": "Automático: el widget elige según la forma de la tesela.",
+                "de": "Automatisch: Das Widget wählt nach der Form der Kachel.",
+                "zh-Hant": "自動：小工具依方格形狀選擇。",
+                "zh-Hans": "自动：小组件根据格子形状选择。"
+              },
+              "labels": {
+                "auto": {
+                  "en": "Automatic",
+                  "es": "Automático",
+                  "de": "Automatisch",
+                  "zh-Hant": "自動",
+                  "zh-Hans": "自动"
+                },
+                "one-line": {
+                  "en": "One line",
+                  "es": "Una línea",
+                  "de": "Eine Zeile",
+                  "zh-Hant": "單行",
+                  "zh-Hans": "单行"
+                },
+                "detailed": {
+                  "en": "Detailed",
+                  "es": "Detallado",
+                  "de": "Ausführlich",
+                  "zh-Hant": "詳細",
+                  "zh-Hans": "详细"
+                }
+              }
+            },
+            "type": "string",
+            "enum": [
+              "auto",
+              "one-line",
+              "detailed"
+            ]
+          },
+          "stops": {
+            "title": "Stops",
+            "description": "Of the source’s stops, these (by name). Empty: all of them.",
+            "default": [],
+            "x-ui": {
+              "label": {
+                "en": "Stops",
+                "es": "Paradas",
+                "de": "Haltestellen",
+                "zh-Hans": "车站",
+                "zh-Hant": "車站"
+              },
+              "help": {
+                "en": "Of the source’s stops, these (by name). Empty: all of them.",
+                "es": "De las paradas de la fuente, estas (por nombre). Vacío: todas.",
+                "de": "Von den Haltestellen der Quelle diese (nach Name). Leer: alle.",
+                "zh-Hans": "数据源中的这些车站（按名称）。留空：全部。",
+                "zh-Hant": "資料來源中的這些車站（按名稱）。留空：全部。"
+              },
+              "widget": "filter",
+              "choices": {
+                "source": "transit/departures",
+                "list": "stops"
+              }
+            },
+            "type": "array",
+            "items": {
+              "default": "",
+              "x-ui": {
+                "placeholder": "name, group/*, !old-*",
+                "choices": {
+                  "source": "transit/departures",
+                  "list": "stops"
+                }
+              },
+              "type": "string"
+            },
+            "x-filter": true
+          },
+          "lines": {
+            "title": "Lines",
+            "description": "\"C3, U5, !N*\": only these lines; ! leaves one out. Empty: all.",
+            "default": [],
+            "x-ui": {
+              "label": {
+                "en": "Lines",
+                "es": "Líneas",
+                "de": "Linien",
+                "zh-Hans": "线路",
+                "zh-Hant": "路線"
+              },
+              "help": {
+                "en": "\"C3, U5, !N*\": only these lines; ! leaves one out. Empty: all.",
+                "es": "«C3, U5, !N*»: solo estas líneas; ! deja una fuera. Vacío: todas.",
+                "de": "„C3, U5, !N*“: nur diese Linien; ! lässt eine weg. Leer: alle.",
+                "zh-Hans": "“C3, U5, !N*”：仅这些线路；! 表示排除。留空：全部。",
+                "zh-Hant": "「C3, U5, !N*」：僅這些路線；! 表示排除。留空：全部。"
+              },
+              "widget": "filter",
+              "choices": {
+                "source": "transit/departures",
+                "list": "lines"
+              }
+            },
+            "type": "array",
+            "items": {
+              "default": "",
+              "x-ui": {
+                "placeholder": "name, group/*, !old-*",
+                "choices": {
+                  "source": "transit/departures",
+                  "list": "lines"
+                }
+              },
+              "type": "string"
+            },
+            "x-filter": true
+          },
+          "destinations": {
+            "title": "Destinations",
+            "description": "Only towards these (the direction you take). Empty: all.",
+            "default": [],
+            "x-ui": {
+              "label": {
+                "en": "Destinations",
+                "es": "Destinos",
+                "de": "Ziele",
+                "zh-Hans": "目的地",
+                "zh-Hant": "目的地"
+              },
+              "help": {
+                "en": "Only towards these (the direction you take). Empty: all.",
+                "es": "Solo hacia estos (el sentido que coges). Vacío: todos.",
+                "de": "Nur in diese Richtungen (die du nimmst). Leer: alle.",
+                "zh-Hans": "仅前往这些方向（你乘坐的方向）。留空：全部。",
+                "zh-Hant": "僅前往這些方向（你搭乘的方向）。留空：全部。"
+              },
+              "widget": "filter",
+              "choices": {
+                "source": "transit/departures",
+                "list": "destinations"
+              }
+            },
+            "type": "array",
+            "items": {
+              "default": "",
+              "x-ui": {
+                "placeholder": "name, group/*, !old-*",
+                "choices": {
+                  "source": "transit/departures",
+                  "list": "destinations"
+                }
+              },
+              "type": "string"
+            },
+            "x-filter": true
+          },
+          "walkMs": {
+            "title": "Hide what leaves before I get there",
+            "description": "Your walk to the stop: departures sooner than this are not shown. 0: show them all.",
+            "default": 0,
+            "x-ui": {
+              "label": {
+                "en": "Hide what leaves before I get there",
+                "es": "Ocultar lo que sale antes de llegar yo",
+                "de": "Ausblenden, was abfährt, bevor ich dort bin",
+                "zh-Hans": "隐藏我赶不上的班次",
+                "zh-Hant": "隱藏我趕不上的班次"
+              },
+              "help": {
+                "en": "Your walk to the stop: departures sooner than this are not shown. 0: show them all.",
+                "es": "Lo que tardas andando a la parada: no se muestran las salidas antes de eso. 0: todas.",
+                "de": "Dein Weg zur Haltestelle: Abfahrten davor werden nicht gezeigt. 0: alle.",
+                "zh-Hans": "步行到车站所需时间：在此之前发车的班次不显示。0：全部显示。",
+                "zh-Hant": "步行到車站所需時間：在此之前發車的班次不顯示。0：全部顯示。"
+              },
+              "unit": "ms"
+            },
+            "type": "integer",
+            "minimum": 0
+          },
+          "countdownMs": {
+            "title": "Count down to departures within",
+            "description": "Sooner ones in minutes; later ones at their clock time.",
+            "default": 1800000,
+            "x-ui": {
+              "label": {
+                "en": "Count down to departures within",
+                "es": "Cuenta atrás para las salidas en menos de",
+                "de": "Countdown für Abfahrten innerhalb von",
+                "zh-Hans": "倒计时显示的时间范围",
+                "zh-Hant": "倒數顯示的時間範圍"
+              },
+              "help": {
+                "en": "Sooner ones in minutes; later ones at their clock time.",
+                "es": "Las más cercanas en minutos; las demás a su hora.",
+                "de": "Frühere in Minuten, spätere mit Uhrzeit.",
+                "zh-Hans": "较近的显示分钟数，较远的显示时刻。",
+                "zh-Hant": "較近的顯示分鐘數，較遠的顯示時刻。"
+              },
+              "unit": "ms"
+            },
+            "type": "integer",
+            "minimum": 0
+          },
+          "showPlatform": {
+            "title": "Platform",
+            "default": true,
+            "x-ui": {
+              "label": {
+                "en": "Platform",
+                "es": "Andén o vía",
+                "de": "Gleis oder Steig",
+                "zh-Hans": "站台",
+                "zh-Hant": "月台"
+              }
+            },
+            "type": "boolean"
+          },
+          "showNotices": {
+            "title": "The operator’s notices",
+            "default": true,
+            "x-ui": {
+              "label": {
+                "en": "The operator’s notices",
+                "es": "Los avisos del operador",
+                "de": "Hinweise des Betreibers",
+                "zh-Hans": "运营方公告",
+                "zh-Hant": "營運方公告"
+              }
+            },
+            "type": "boolean"
+          }
+        }
+      },
+      "screenshot": "docs/departures.png",
+      "animated": false,
+      "urgent": false
+    },
+    {
+      "type": "transit/leave",
+      "name": {
+        "en": "Leave now",
+        "es": "Hora de salir",
+        "de": "Losgehen",
+        "zh-Hans": "出发提醒",
+        "zh-Hant": "出發提醒"
+      },
+      "description": {
+        "en": "When to leave for the next departure you can still catch, given your walk to the stop: \"Leave in 4 min\", amber and then red as the moment comes; the line, when it leaves and its delay, and the ones after. A full-screen alert if one you could take is cancelled.",
+        "es": "Cuándo salir para la próxima salida que aún puedes coger, según lo que tardas a la parada: «Sal en 4 min», en ámbar y luego en rojo según se acerca; la línea, cuándo sale y su retraso, y las siguientes. Un aviso a pantalla completa si se cancela una que podías coger.",
+        "de": "Wann du losmusst, um die nächste erreichbare Abfahrt zu schaffen, nach deinem Weg zur Haltestelle: „Los in 4 Min.“, erst gelb, dann rot; Linie, Abfahrt und Verspätung, und die nächsten. Ein Vollbild-Hinweis, wenn eine erreichbare Fahrt ausfällt.",
+        "zh-Hans": "根据你步行到车站的时间，告诉你何时出发才能赶上下一班：“4 分钟后出发”，临近时先变琥珀色再变红色；显示线路、发车时间、延误及之后的班次。你能赶上的班次取消时全屏提醒。",
+        "zh-Hant": "根據你步行到車站的時間，告訴你何時出發才能趕上下一班：「4 分鐘後出發」，臨近時先變琥珀色再變紅色；顯示路線、發車時間、誤點及之後的班次。你能趕上的班次取消時全螢幕提醒。"
+      },
+      "icon": "footprints",
+      "category": "info",
+      "tags": [
+        "transit",
+        "public transport",
+        "commute",
+        "departures"
+      ],
+      "size": {
+        "min": {
+          "w": 220,
+          "h": 90
+        },
+        "preferred": {
+          "w": 600,
+          "h": 240
+        }
+      },
+      "chrome": "card",
+      "sources": [
+        "transit/departures"
+      ],
+      "options": {
+        "default": {
+          "walkMs": 300000,
+          "stops": [],
+          "lines": [],
+          "destinations": [],
+          "warnMs": 300000,
+          "alertMs": 120000,
+          "alertCancelled": true
+        },
+        "x-ui": {},
+        "type": "object",
+        "properties": {
+          "walkMs": {
+            "title": "Walk to the stop",
+            "description": "How long it takes you to get there: the time to leave is the departure minus this.",
+            "default": 300000,
+            "x-ui": {
+              "label": {
+                "en": "Walk to the stop",
+                "es": "Camino a la parada",
+                "de": "Weg zur Haltestelle",
+                "zh-Hans": "步行到车站",
+                "zh-Hant": "步行到車站"
+              },
+              "help": {
+                "en": "How long it takes you to get there: the time to leave is the departure minus this.",
+                "es": "Lo que tardas en llegar: la hora de salir es la de la salida menos esto.",
+                "de": "Wie lange du dorthin brauchst: Losgehen ist Abfahrt minus diese Zeit.",
+                "zh-Hans": "你到达车站需要的时间：出发时间 = 发车时间 − 此时间。",
+                "zh-Hant": "你到達車站需要的時間：出發時間 = 發車時間 − 此時間。"
+              },
+              "unit": "ms"
+            },
+            "type": "integer",
+            "minimum": 0
+          },
+          "stops": {
+            "title": "Stops",
+            "description": "Of the source’s stops, these (by name). Empty: all of them.",
+            "default": [],
+            "x-ui": {
+              "label": {
+                "en": "Stops",
+                "es": "Paradas",
+                "de": "Haltestellen",
+                "zh-Hans": "车站",
+                "zh-Hant": "車站"
+              },
+              "help": {
+                "en": "Of the source’s stops, these (by name). Empty: all of them.",
+                "es": "De las paradas de la fuente, estas (por nombre). Vacío: todas.",
+                "de": "Von den Haltestellen der Quelle diese (nach Name). Leer: alle.",
+                "zh-Hans": "数据源中的这些车站（按名称）。留空：全部。",
+                "zh-Hant": "資料來源中的這些車站（按名稱）。留空：全部。"
+              },
+              "widget": "filter",
+              "choices": {
+                "source": "transit/departures",
+                "list": "stops"
+              }
+            },
+            "type": "array",
+            "items": {
+              "default": "",
+              "x-ui": {
+                "placeholder": "name, group/*, !old-*",
+                "choices": {
+                  "source": "transit/departures",
+                  "list": "stops"
+                }
+              },
+              "type": "string"
+            },
+            "x-filter": true
+          },
+          "lines": {
+            "title": "Lines",
+            "description": "\"C3, U5, !N*\": only these lines; ! leaves one out. Empty: all.",
+            "default": [],
+            "x-ui": {
+              "label": {
+                "en": "Lines",
+                "es": "Líneas",
+                "de": "Linien",
+                "zh-Hans": "线路",
+                "zh-Hant": "路線"
+              },
+              "help": {
+                "en": "\"C3, U5, !N*\": only these lines; ! leaves one out. Empty: all.",
+                "es": "«C3, U5, !N*»: solo estas líneas; ! deja una fuera. Vacío: todas.",
+                "de": "„C3, U5, !N*“: nur diese Linien; ! lässt eine weg. Leer: alle.",
+                "zh-Hans": "“C3, U5, !N*”：仅这些线路；! 表示排除。留空：全部。",
+                "zh-Hant": "「C3, U5, !N*」：僅這些路線；! 表示排除。留空：全部。"
+              },
+              "widget": "filter",
+              "choices": {
+                "source": "transit/departures",
+                "list": "lines"
+              }
+            },
+            "type": "array",
+            "items": {
+              "default": "",
+              "x-ui": {
+                "placeholder": "name, group/*, !old-*",
+                "choices": {
+                  "source": "transit/departures",
+                  "list": "lines"
+                }
+              },
+              "type": "string"
+            },
+            "x-filter": true
+          },
+          "destinations": {
+            "title": "Destinations",
+            "description": "Only towards these (the direction you take). Empty: all.",
+            "default": [],
+            "x-ui": {
+              "label": {
+                "en": "Destinations",
+                "es": "Destinos",
+                "de": "Ziele",
+                "zh-Hans": "目的地",
+                "zh-Hant": "目的地"
+              },
+              "help": {
+                "en": "Only towards these (the direction you take). Empty: all.",
+                "es": "Solo hacia estos (el sentido que coges). Vacío: todos.",
+                "de": "Nur in diese Richtungen (die du nimmst). Leer: alle.",
+                "zh-Hans": "仅前往这些方向（你乘坐的方向）。留空：全部。",
+                "zh-Hant": "僅前往這些方向（你搭乘的方向）。留空：全部。"
+              },
+              "widget": "filter",
+              "choices": {
+                "source": "transit/departures",
+                "list": "destinations"
+              }
+            },
+            "type": "array",
+            "items": {
+              "default": "",
+              "x-ui": {
+                "placeholder": "name, group/*, !old-*",
+                "choices": {
+                  "source": "transit/departures",
+                  "list": "destinations"
+                }
+              },
+              "type": "string"
+            },
+            "x-filter": true
+          },
+          "warnMs": {
+            "title": "Amber when leaving within",
+            "description": "And it keeps its tile from then on.",
+            "default": 300000,
+            "x-ui": {
+              "label": {
+                "en": "Amber when leaving within",
+                "es": "Ámbar cuando quede para salir",
+                "de": "Gelb, wenn Losgehen in",
+                "zh-Hans": "出发前多久显示琥珀色",
+                "zh-Hant": "出發前多久顯示琥珀色"
+              },
+              "help": {
+                "en": "And it keeps its tile from then on.",
+                "es": "Y desde entonces se queda la tesela.",
+                "de": "Und ab dann behält es seine Kachel.",
+                "zh-Hans": "从那时起保持占用方块。",
+                "zh-Hant": "從那時起保持佔用方塊。"
+              },
+              "unit": "ms"
+            },
+            "type": "integer",
+            "minimum": 0
+          },
+          "alertMs": {
+            "title": "Red when leaving within",
+            "default": 120000,
+            "x-ui": {
+              "label": {
+                "en": "Red when leaving within",
+                "es": "Rojo cuando quede para salir",
+                "de": "Rot, wenn Losgehen in",
+                "zh-Hans": "出发前多久显示红色",
+                "zh-Hant": "出發前多久顯示紅色"
+              },
+              "unit": "ms"
+            },
+            "type": "integer",
+            "minimum": 0
+          },
+          "alertCancelled": {
+            "title": "Full-screen alert when one you could take is cancelled",
+            "default": true,
+            "x-ui": {
+              "label": {
+                "en": "Full-screen alert when one you could take is cancelled",
+                "es": "Aviso a pantalla completa si se cancela una que podías coger",
+                "de": "Vollbild-Hinweis, wenn eine erreichbare Fahrt ausfällt",
+                "zh-Hans": "你能赶上的班次取消时全屏提醒",
+                "zh-Hant": "你能趕上的班次取消時全螢幕提醒"
+              }
+            },
+            "type": "boolean"
+          }
+        }
+      },
+      "screenshot": "docs/leave.png",
+      "animated": false,
+      "urgent": true
+    }
+  ],
+  "sources": [
+    {
+      "type": "transit/departures",
+      "name": {
+        "en": "Departures",
+        "es": "Salidas",
+        "de": "Abfahrten",
+        "zh-Hans": "发车",
+        "zh-Hant": "發車"
+      },
+      "description": {
+        "en": "The next departures of your stops from Transitous (worldwide, community-run, no key): live times where the operator publishes them, the timetable otherwise. Asked only as often as it is worth it.",
+        "es": "Las próximas salidas de tus paradas, de Transitous (todo el mundo, comunitario, sin clave): en tiempo real donde el operador lo publica, del horario si no. Pedidas solo cuando merece la pena.",
+        "de": "Die nächsten Abfahrten deiner Haltestellen von Transitous (weltweit, gemeinschaftlich betrieben, ohne Schlüssel): Echtzeit, wo der Betreiber sie veröffentlicht, sonst der Fahrplan. Nur so oft abgefragt, wie es sich lohnt.",
+        "zh-Hans": "来自 Transitous（全球、社区运营、无需密钥）的你所选车站的下一班次：运营方公布实时数据时为实时，否则为时刻表。只在需要时才请求。",
+        "zh-Hant": "來自 Transitous（全球、社群營運、無需金鑰）的你所選車站的下一班次：營運方公布即時資料時為即時，否則為時刻表。只在需要時才請求。"
+      },
+      "polled": true,
+      "intervalMs": 60000,
+      "profiles": true,
+      "options": {
+        "default": {
+          "stops": [],
+          "modes": [],
+          "departures": 24,
+          "provider": "transitous"
+        },
+        "x-ui": {},
+        "type": "object",
+        "properties": {
+          "stops": {
+            "title": "Stops",
+            "description": "Up to three. Pick one from the list (the stops around your place in Settings), or write its name: it is looked up near your place.",
+            "default": [],
+            "x-ui": {
+              "label": {
+                "en": "Stops",
+                "es": "Paradas",
+                "de": "Haltestellen",
+                "zh-Hans": "车站",
+                "zh-Hant": "車站"
+              },
+              "help": {
+                "en": "Up to three. Pick one from the list (the stops around your place in Settings), or write its name: it is looked up near your place.",
+                "es": "Hasta tres. Elige una de la lista (las paradas cerca de tu lugar en Ajustes) o escribe su nombre: se busca cerca de tu lugar.",
+                "de": "Bis zu drei. Wähle eine aus der Liste (die Haltestellen in der Nähe deines Ortes in den Einstellungen) oder schreib ihren Namen: Sie wird in der Nähe deines Ortes gesucht.",
+                "zh-Hans": "最多三个。从列表中选择（“设置”中你所在位置附近的车站），或输入名称：会在你所在位置附近查找。",
+                "zh-Hant": "最多三個。從清單中選擇（「設定」中你所在位置附近的車站），或輸入名稱：會在你所在位置附近查找。"
+              }
+            },
+            "type": "array",
+            "items": {
+              "title": "Stop",
+              "default": "",
+              "x-ui": {
+                "label": {
+                  "en": "Stop",
+                  "es": "Parada",
+                  "de": "Haltestelle",
+                  "zh-Hans": "车站",
+                  "zh-Hant": "車站"
+                },
+                "placeholder": "Alexanderplatz",
+                "choices": {
+                  "source": "transit/departures",
+                  "list": "stops"
+                }
+              },
+              "x-risk": "network",
+              "type": "string"
+            },
+            "maxItems": 3
+          },
+          "modes": {
+            "title": "Only these",
+            "description": "At a big station, keep only what you take: fewer departures to ask for, and more of yours. Empty: all.",
+            "default": [],
+            "x-ui": {
+              "label": {
+                "en": "Only these",
+                "es": "Solo estos",
+                "de": "Nur diese",
+                "zh-Hans": "仅限",
+                "zh-Hant": "僅限"
+              },
+              "help": {
+                "en": "At a big station, keep only what you take: fewer departures to ask for, and more of yours. Empty: all.",
+                "es": "En una estación grande, deja solo lo que coges: menos salidas que pedir y más de las tuyas. Vacío: todo.",
+                "de": "An einem großen Bahnhof nur das, was du nimmst: weniger abzufragen, mehr von deinen. Leer: alles.",
+                "zh-Hans": "在大型车站，只保留你乘坐的类型：请求更少，你的班次更多。留空：全部。",
+                "zh-Hant": "在大型車站，只保留你搭乘的類型：請求更少，你的班次更多。留空：全部。"
+              }
+            },
+            "type": "array",
+            "items": {
+              "default": "bus",
+              "x-ui": {
+                "labels": {
+                  "bus": {
+                    "en": "Bus",
+                    "es": "Autobús",
+                    "de": "Bus",
+                    "zh-Hans": "公交",
+                    "zh-Hant": "公車"
+                  },
+                  "tram": {
+                    "en": "Tram",
+                    "es": "Tranvía",
+                    "de": "Straßenbahn",
+                    "zh-Hans": "有轨电车",
+                    "zh-Hant": "輕軌／路面電車"
+                  },
+                  "metro": {
+                    "en": "Metro",
+                    "es": "Metro",
+                    "de": "U-Bahn",
+                    "zh-Hans": "地铁",
+                    "zh-Hant": "捷運／地鐵"
+                  },
+                  "train": {
+                    "en": "Train",
+                    "es": "Tren",
+                    "de": "Zug",
+                    "zh-Hans": "火车",
+                    "zh-Hant": "火車"
+                  },
+                  "ferry": {
+                    "en": "Ferry",
+                    "es": "Ferri",
+                    "de": "Fähre",
+                    "zh-Hans": "渡轮",
+                    "zh-Hant": "渡輪"
+                  }
+                }
+              },
+              "type": "string",
+              "enum": [
+                "bus",
+                "tram",
+                "metro",
+                "train",
+                "ferry"
+              ]
+            }
+          },
+          "departures": {
+            "title": "Departures asked per stop",
+            "default": 24,
+            "x-ui": {
+              "label": {
+                "en": "Departures asked per stop",
+                "es": "Salidas pedidas por parada",
+                "de": "Abfahrten pro Haltestelle",
+                "zh-Hans": "每站请求的班次数",
+                "zh-Hant": "每站請求的班次數"
+              },
+              "advanced": true
+            },
+            "type": "integer",
+            "minimum": 6,
+            "maximum": 60
+          },
+          "provider": {
+            "title": "Provider",
+            "default": "transitous",
+            "x-ui": {
+              "label": {
+                "en": "Provider",
+                "es": "Proveedor",
+                "de": "Anbieter",
+                "zh-Hans": "数据提供方",
+                "zh-Hant": "資料提供者"
+              },
+              "advanced": true,
+              "labels": {
+                "transitous": {
+                  "en": "Transitous (worldwide, no key)",
+                  "es": "Transitous (todo el mundo, sin clave)",
+                  "de": "Transitous (weltweit, ohne Schlüssel)",
+                  "zh-Hans": "Transitous（全球，无需密钥）",
+                  "zh-Hant": "Transitous（全球，無需金鑰）"
+                }
+              }
+            },
+            "type": "string",
+            "enum": [
+              "transitous"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "interludes": [],
+  "templates": [],
+  "support": {
+    "issues": "https://github.com/kiosko-lcd/kiosko-plugin-transit/issues",
+    "docs": "https://github.com/kiosko-lcd/kiosko-plugin-transit#readme"
+  },
+  "resources": {
+    "memoryMb": 20,
+    "cpu": "low"
+  }
+}
