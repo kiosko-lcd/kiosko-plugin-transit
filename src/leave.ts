@@ -85,7 +85,8 @@ function render(g: Graphics, ctx: Ctx): void {
   const color = ms <= o.alertMs ? theme.colors.alert : ms <= o.warnMs ? theme.colors.warn : theme.colors.ink;
   const wide = box.w / box.h > 2.4 && box.w >= 480;
   const bigW = wide ? box.w * (box.w >= 1000 ? 0.52 : 0.46) : box.w;
-  const bigFont = { size: Math.round(Math.min(box.h * (wide ? 0.42 : 0.26), 140)), family: theme.fonts.sansBold, color };
+  // Fitted and placed by its ink: big and bold, a "J" ("Jetzt los") paints before its origin, past the tile's edge.
+  const bigFont = { size: Math.round(Math.min(box.h * (wide ? 0.42 : 0.26), 140)), family: theme.fonts.sansBold, color, ink: true };
   // The sentence whole, never cut: it shrinks to fit.
   bigFont.size = kit.fitSize(g, big, bigW, bigFont, 10);
 
